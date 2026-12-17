@@ -1,0 +1,29 @@
+# Copy this file to .paper2md.setting.toml and replace the example values.
+# Native mode is the normal setup for Linux, macOS, and Windows.
+
+[runtime]
+mode = "native"
+
+[paths]
+vault_root = "/absolute/path/to/ObsidianVault"
+papers_vault_path = "10_Raw/papers"
+translation_filename = "translation.md"
+work = ".run"
+schema = "references/paper-map.schema.json"
+pandoc = "pandoc"
+
+[zotero]
+enabled = true
+transport = "local-http"
+api_base = "http://localhost:23119/api"
+user_id = 0
+write_enabled = false
+metadata_mode = "hybrid"
+reference_collection = "References"
+app_name = "paper2md"
+write_key = ""
+
+# PDF drafts come from the pdf2md skill; its conversion channel is configured there.
+[parser]
+engine = "mineru"
+pdf2md_root = "../pdf2md"

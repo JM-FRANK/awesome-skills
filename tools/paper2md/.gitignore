@@ -1,0 +1,12 @@
+.venv/
+.local/
+__pycache__/
+*.pyc
+.paper2md.setting.toml
+.paper2md.setting.toml.*
+
+.run/*
+!.run/README.md
+.tools
+.run/
+temp/

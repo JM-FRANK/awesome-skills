@@ -1,0 +1,98 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "paper-map.schema.json",
+  "title": "PDF Mirror Map",
+  "description": "Contract between an external map producer and the PDF Mirror Obsidian plugin.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "mapKey",
+    "pdfPath",
+    "markdownPath",
+    "pdfPageCount",
+    "markdownLineCount",
+    "pages"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "mapKey": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "pdfPath": {
+      "$ref": "#/$defs/pdfVaultPath"
+    },
+    "markdownPath": {
+      "$ref": "#/$defs/markdownVaultPath"
+    },
+    "pdfPageCount": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "markdownLineCount": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "pages": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/pageMapping"
+      }
+    }
+  },
+  "$defs": {
+    "pdfVaultPath": {
+      "type": "string",
+      "minLength": 5,
+      "pattern": "^(?!/)(?!.*\\\\)(?!.*//)(?!\\.\\.?/)(?!.*\\/\\.\\.?(?:\\/|$)).+\\.pdf$"
+    },
+    "markdownVaultPath": {
+      "type": "string",
+      "minLength": 4,
+      "pattern": "^(?!/)(?!.*\\\\)(?!.*//)(?!\\.\\.?/)(?!.*\\/\\.\\.?(?:\\/|$)).+\\.md$"
+    },
+    "pageMapping": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "page",
+        "lineRanges"
+      ],
+      "properties": {
+        "page": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "lineRanges": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/lineRange"
+          }
+        }
+      }
+    },
+    "lineRange": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "start",
+        "end"
+      ],
+      "properties": {
+        "start": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "end": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    }
+  },
+  "$comment": "Semantic validation must also enforce: mapKey equals SHA-256(pdfPath UTF-8); pdfPath and markdownPath share a parent directory; pages length equals pdfPageCount; page values are the sorted sequence 1..pdfPageCount; each range has start <= end <= markdownLineCount; ranges within a page are sorted and neither overlap nor touch. Adjacent PDF pages may have overlapping ranges."
+}

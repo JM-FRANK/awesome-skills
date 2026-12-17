@@ -1,0 +1,6 @@
+interface:
+  display_name: "Evolve Note Workflow"
+  short_description: "Test and promote evidence-backed workflow changes"
+  default_prompt: "Use $evolve-note-workflow to evaluate a bounded improvement to my note-generation workflow."
+policy:
+  allow_implicit_invocation: false
